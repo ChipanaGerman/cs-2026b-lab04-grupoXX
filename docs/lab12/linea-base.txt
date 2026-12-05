@@ -1,0 +1,11 @@
+[PASA] Dependencias aprobadas — []
+[FALLA] Pruebas — ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]
+python -m pytest: error: unrecognized arguments: --cov=src.pedidos.dominio --cov-branch --cov-report=json:C:\Users\User\AppData\Local\Temp\tmprrrn6lx0\cobertura.json
+  inifile: C:\Users\User\German_UNSA\TERCER_ANIO\B\CONSTRUCCION_SOFTWARE\Labs\Lab4\cs-2026b-lab04-grupoXX\pytest.ini
+  rootdir: C:\Users\User\German_UNSA\TERCER_ANIO\B\CONSTRUCCION_SOFTWARE\Labs\Lab4\cs-2026b-lab04-grupoXX
+[FALLA] Cobertura de líneas (≥85%) — 0.0%
+[FALLA] Ruff — C:\Python313\python.exe: No module named ruff
+[FALLA] Bandit — C:\Python313\python.exe: No module named bandit
+[PASA] Radon (máximo B) — A (4)
+[PASA] Secretos — 0 coincidencias
+Resultado: 3/7 compuertas aprobadas

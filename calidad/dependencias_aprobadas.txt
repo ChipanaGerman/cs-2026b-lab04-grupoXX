@@ -1,0 +1,11 @@
+# Importaciones directas aprobadas para el código evaluado
+__future__
+abc
+dataclasses
+datetime
+decimal
+enum
+src
+typing
+unicodedata
+uuid
