@@ -10,10 +10,15 @@ _TARIFAS = {
 }
 
 
-def calcular_costo_delivery(distrito: str, cantidad: int) -> Decimal:
-    """Devuelve la tarifa fija del distrito."""
+def validar_cantidad(cantidad: int) -> None:
+    """Exige un entero positivo para cotizar."""
     if type(cantidad) is not int or cantidad <= 0:
         raise ValueError("La cantidad debe ser un entero positivo")
+
+
+def calcular_costo_delivery(distrito: str, cantidad: int) -> Decimal:
+    """Devuelve la tarifa fija del distrito."""
+    validar_cantidad(cantidad)
     if not isinstance(distrito, str):
         raise ValueError("El distrito debe ser un texto")
     texto = normalize("NFKD", distrito.casefold())
