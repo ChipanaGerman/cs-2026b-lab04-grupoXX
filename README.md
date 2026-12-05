@@ -365,7 +365,7 @@ docs/architecture/adr/
 
 | Iteración | Escenario objetivo | Táctica adoptada | Rechazada | Evidencia | p95 antes | p95 después | ¿Cumple? |
 |-----------|-------------------|-----------------|-----------|-----------|-----------|-------------|---------|
-| [1](docs/architecture/add/iteracion-1.md) | QA-01 + QA-02 | Índice `plato(picanteria_id, activo)` + caché Redis TTL=30 s | Microservicios + K8s (IA) | Simulación M/G/c | 97 ms | **26 ms** (QA-01) / **219 ms** (QA-02) | ✅ |
+| [1](docs/architecture/add/iteracion-1.md) | QA-01 + QA-02 | Índice `plato(picanteria_id, activo)` + caché Redis TTL=30 s | Microservicios + K8s (IA) | Demostración M/G/c | 97 ms | **26 ms** (QA-01) / **219 ms** (QA-02) | ✅ |
 | [2](docs/architecture/add/iteracion-2.md) | QA-04 | Circuit Breaker + outbox PostgreSQL | Cola en Redis (IA) | Monte Carlo | 31 perdidos | **9 llamadas en caída** | ✅ |
 | [3](docs/architecture/add/iteracion-3.md) | QA-07 + QA-08 | RLS PostgreSQL + `picanteria_id` | BD por picantería (IA) | Análisis comparativo | — | RLS verificado en CI | ✅ |
 
@@ -373,7 +373,7 @@ docs/architecture/adr/
 
 | ADR | Decisión | Evidencia |
 |-----|---------|-----------|
-| [ADR-006](docs/architecture/adr/006-tacticas-rendimiento.md) | Índice + caché Redis TTL=30 s | Simulación M/G/c: p95 = 26 ms a 400 req/h |
+| [ADR-006](docs/architecture/adr/006-tacticas-rendimiento.md) | Índice + caché Redis TTL=30 s | Demostración M/G/c: p95 = 26 ms a 400 req/h |
 | [ADR-007](docs/architecture/adr/007-disponibilidad-pago.md) | CB + outbox PostgreSQL | Monte Carlo: 9 llamadas al proveedor caído vs 93 |
 | [ADR-008](docs/architecture/adr/008-seguridad-modificabilidad.md) | RLS + `picanteria_id` + tabla `distrito_reparto` | Análisis comparativo + fitness function FF-06 |
 
@@ -383,8 +383,8 @@ docs/architecture/adr/
 |----|------|-------------|-------------|-------|
 | FF-01a/b | Estructural | `estados` y `eventos` no importan `externos` directamente | import-linter | ✅ |
 | FF-02/02b | Estructural | `estados` no depende de `pagos`; `eventos` no depende de `estados` | import-linter | ✅ |
-| FF-03 | Calidad (rendimiento) | p95 menú ≤ 1 000 ms en pico 400 req/h | pytest + simulación | ✅ 26 ms |
-| FF-04 | Calidad (rendimiento) | p95 confirmación ≤ 4 000 ms en Día Picantería (10×) | pytest + simulación | ✅ 219 ms |
+| FF-03 | Calidad (rendimiento) | p95 menú ≤ 1 000 ms en pico 400 req/h | pytest + demostración | ✅ 26 ms |
+| FF-04 | Calidad (rendimiento) | p95 confirmación ≤ 4 000 ms en Día Picantería (10×) | pytest + demostración | ✅ 219 ms |
 | FF-05 | Calidad (disponibilidad) | CB reduce llamadas al proveedor caído vs solo reintentos | pytest + Monte Carlo | ✅ 9 vs 93 |
 | FF-06 | Aislamiento | ADR-008 menciona RLS; iteración 3 documenta `picanteria_id` | pytest (AST + archivos) | ✅ |
 
@@ -494,7 +494,7 @@ flowchart LR
 
 La suite completa registró 97 pruebas aprobadas. Consulta la [comparación de compuertas](docs/lab12/compuertas.md), la [sesión](docs/lab12/sesion-ia.md), la [bitácora](docs/lab12/bitacora-ia.md), la [revisión](docs/lab12/revision-pr.md), el [cuestionario](docs/lab12/cuestionario.md) y el [ADR-012](docs/architecture/adr/012-uso-de-ia.md).
 
-El [experimento de productividad](docs/lab12/experimento.md) está preparado. Las seis mediciones de los integrantes siguen pendientes. La [simulación de E4 y E6](docs/lab12/simulacion.md) documenta las comprobaciones técnicas y el análisis con datos ficticios. El [Reto B](docs/lab12/reto-b.md) demuestra /nueva-historia con la cotización del recojo en local.
+El [experimento de productividad](docs/lab12/experimento.md) está preparado. Las seis mediciones de los integrantes siguen pendientes. La [demostración de E4 y E6](docs/lab12/demostracion.md) documenta las comprobaciones técnicas y el análisis con datos ficticios. El [Reto B](docs/lab12/reto-b.md) demuestra /nueva-historia con la cotización del recojo en local.
 
 Verificación local:
 

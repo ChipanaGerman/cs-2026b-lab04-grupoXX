@@ -1,0 +1,7 @@
+integrante,tarea,condicion,orden,minutos,iteraciones_ia,compuertas_primer_intento,defectos_revision,comprende_codigo,estado
+Participante A,T-A,con IA,1,9,2,8/8,0,sí,ejemplo
+Participante A,T-B,sin IA,2,13,0,7/8,1,sí,ejemplo
+Participante B,T-A,sin IA,1,12,0,8/8,0,sí,ejemplo
+Participante B,T-B,con IA,2,10,2,7/8,1,sí,ejemplo
+Participante C,T-B,sin IA,1,14,0,7/8,1,sí,ejemplo
+Participante C,T-A,con IA,2,11,3,8/8,0,sí,ejemplo
