@@ -12,3 +12,5 @@ Se aplicó la [lista de revisión](../../calidad/revision_pr.md) al cambio local
 La comparación se completa cuando otro integrante revise el PR con la lista y registre sus hallazgos. La fusión requiere revisión humana y CI verde.
 
 La [comprobación técnica publicada en el PR #17](https://github.com/ChipanaGerman/cs-2026b-lab04-grupoXX/pull/17#issuecomment-7447202336) registra 15 pruebas de aceptación y 8 compuertas aprobadas para el commit `3eea9bd`. La comparación con la revisión humana sigue pendiente de una revisión publicada y verificable.
+
+Leonardo informó que revisó el PR #17 y decidió **aprobar sin cambios bloqueantes** porque, según su revisión, el cambio cumple los criterios de aceptación y pasa las validaciones. Al comprobar GitHub, la decisión aún no figuraba como una revisión publicada con estado **Approved**.

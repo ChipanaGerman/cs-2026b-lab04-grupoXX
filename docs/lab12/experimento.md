@@ -11,12 +11,27 @@
 - [DORA 2025](https://dora.dev/insights/managing-ai-dependency/) reportó un 80 % de mejora percibida y un 30 % de poca o ninguna confianza en el código generado.
 - [METR 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) midió un aumento del 19 % en el tiempo en su ensayo con desarrolladores experimentados.
 - Tres participantes, tareas distintas y el aprendizaje entre rondas limitan la comparación. Registrar además interrupciones y versión del asistente.
-- Estado: Leonardo reportó dos rondas. Faltan cuatro mediciones y la evidencia de las ocho compuertas del protocolo para las rondas reportadas.
+- Estado: Leonardo reportó dos rondas. Faltan cuatro mediciones. Para las rondas de Leonardo se dispone del cotejo declarado y queda pendiente la salida del verificador del repositorio.
 
 ## Resultados reportados por Leonardo
 
-Los conteos del CSV corresponden a las tres comprobaciones reportadas (lint, pruebas unitarias y build). T-A pasó 3/3 al primer intento. Para T-B se registró 1/3 al interpretar los dos fallos reportados (lint y una prueba) como los únicos del primer intento. Leonardo indicó que corrigió ambos en el segundo intento. Estos conteos aún requieren contraste con la salida de las ocho compuertas del protocolo.
+Los conteos del CSV corresponden a las tres comprobaciones reportadas (lint, pruebas unitarias y build). T-A pasó 3/3 al primer intento. Para T-B se registró 1/3 al interpretar los dos fallos reportados (lint y una prueba) como los únicos del primer intento. Leonardo indicó que corrigió ambos en el segundo intento. El cotejo posterior confirma que las pruebas terminaron en verde, pero no precisa si en T-B pasaron al primer intento. El CSV conserva el resultado inicial reportado.
 
 En T-A, la revisión cruzada encontró un caso de valores nulos sin validar en un parámetro opcional. En T-B encontró un manejo incompleto de excepción y una variable sin usar. Leonardo indicó que puede explicar el código de ambas rondas.
 
 La diferencia de tiempo reportada por Leonardo es 38 − 64 = −26 minutos (con IA menos sin IA). La mediana del equipo queda pendiente.
+
+### Cotejo final declarado por Leonardo
+
+| Comprobación reportada | T-A con IA | T-B sin IA |
+|---|---|---|
+| Compilación | Aprobada | Aprobada |
+| Linter y formato | Aprobados al primer intento | Aprobados al segundo intento tras corregir el espaciado |
+| Pruebas unitarias | En verde al cierre | En verde al cierre |
+| Pruebas de integración o funcionales | Sin regresiones | Sin regresiones |
+| Cobertura | Cumple el umbral | Cumple el umbral |
+| Seguridad y análisis estático | Sin hallazgos reportados | Sin hallazgos reportados |
+| Revisión de pares | Una observación resuelta | Dos observaciones resueltas |
+| Comprensión del código | Confirmada por Leonardo | Confirmada por Leonardo |
+
+El cotejo cubre ocho comprobaciones declaradas al finalizar ambas rondas. El verificador `python calidad/verificar.py --ramas` produce un conjunto distinto de ocho resultados: dependencias aprobadas, pruebas, cobertura de líneas, Ruff, Bandit, Radon, secretos y cobertura de ramas. El CSV conserva los conteos del primer intento de las tres comprobaciones inicialmente reportadas hasta disponer de la salida de ese comando para ambas rondas.
