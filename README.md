@@ -494,7 +494,7 @@ flowchart LR
 
 La suite completa registró 97 pruebas aprobadas. Consulta la [comparación de compuertas](docs/lab12/compuertas.md), la [sesión](docs/lab12/sesion-ia.md), la [bitácora](docs/lab12/bitacora-ia.md), la [revisión](docs/lab12/revision-pr.md), el [cuestionario](docs/lab12/cuestionario.md) y el [ADR-012](docs/architecture/adr/012-uso-de-ia.md).
 
-El [experimento de productividad](docs/lab12/experimento.md) está preparado. Las seis mediciones de los integrantes siguen pendientes. El [Reto B](docs/lab12/reto-b.md) demuestra /nueva-historia con la cotización del recojo en local.
+El [experimento de productividad](docs/lab12/experimento.md) está preparado. Las seis mediciones de los integrantes siguen pendientes. La [simulación de E4 y E6](docs/lab12/simulacion.md) documenta las comprobaciones técnicas y el análisis con datos ficticios. El [Reto B](docs/lab12/reto-b.md) demuestra /nueva-historia con la cotización del recojo en local.
 
 Verificación local:
 
