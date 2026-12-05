@@ -15,4 +15,4 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r calidad/requirements.txt
       - run: python -m pytest -q
-      - run: python calidad/verificar.py
+      - run: python calidad/verificar.py --ramas

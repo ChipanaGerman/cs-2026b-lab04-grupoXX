@@ -1,0 +1,303 @@
+[PASA] Dependencias aprobadas — []
+[FALLA] Pruebas — ============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\User\German_UNSA\TERCER_ANIO\B\CONSTRUCCION_SOFTWARE\Labs\Lab4\cs-2026b-lab04-grupoXX\.venv-mcp\lab12-borrador
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 15 items
+
+tests\test_hu_delivery.py FFFFFFFFFFFFFFF                                [100%]
+
+================================== FAILURES ===================================
+_________________ test_tarifa_fija_por_distrito[Cercado-5.50] _________________
+
+calcular = <function calcular_costo_delivery at 0x0000020104226980>
+distrito = 'Cercado', tarifa = '5.50'
+
+    @pytest.mark.parametrize(
+        ("distrito", "tarifa"),
+        [
+            ("Cercado", "5.50"),
+            ("Yanahuara", "6.00"),
+            (" JOSE LUIS  BUSTAMANTE Y RIVERO ", "7.50"),
+            ("José Luis Bustamante y Rivero", "7.50"),
+        ],
+    )
+    def test_tarifa_fija_por_distrito(calcular, distrito, tarifa):
+>       assert calcular(distrito, 2) == Decimal(tarifa)
+E       AssertionError: assert Decimal('10.00') == Decimal('5.50')
+E        +  where Decimal('10.00') = <function calcular_costo_delivery at 0x0000020104226980>('Cercado', 2)
+E        +  and   Decimal('5.50') = Decimal('5.50')
+
+tests\test_hu_delivery.py:36: AssertionError
+________________ test_tarifa_fija_por_distrito[Yanahuara-6.00] ________________
+
+calcular = <function calcular_costo_delivery at 0x0000020104226980>
+distrito = 'Yanahuara', tarifa = '6.00'
+
+    @pytest.mark.parametrize(
+        ("distrito", "tarifa"),
+        [
+            ("Cercado", "5.50"),
+            ("Yanahuara", "6.00"),
+            (" JOSE LUIS  BUSTAMANTE Y RIVERO ", "7.50"),
+            ("José Luis Bustamante y Rivero", "7.50"),
+        ],
+    )
+    def test_tarifa_fija_por_distrito(calcular, distrito, tarifa):
+>       assert calcular(distrito, 2) == Decimal(tarifa)
+E       AssertionError: assert Decimal('14.00') == Decimal('6.00')
+E        +  where Decimal('14.00') = <function calcular_costo_delivery at 0x0000020104226980>('Yanahuara', 2)
+E        +  and   Decimal('6.00') = Decimal('6.00')
+
+tests\test_hu_delivery.py:36: AssertionError
+____ test_tarifa_fija_por_distrito[ JOSE LUIS  BUSTAMANTE Y RIVERO -7.50] _____
+
+calcular = <function calcular_costo_delivery at 0x0000020104226980>
+distrito = ' JOSE LUIS  BUSTAMANTE Y RIVERO ', tarifa = '7.50'
+
+    @pytest.mark.parametrize(
+        ("distrito", "tarifa"),
+        [
+            ("Cercado", "5.50"),
+            ("Yanahuara", "6.00"),
+            (" JOSE LUIS  BUSTAMANTE Y RIVERO ", "7.50"),
+            ("José Luis Bustamante y Rivero", "7.50"),
+        ],
+    )
+    def test_tarifa_fija_por_distrito(calcular, distrito, tarifa):
+>       assert calcular(distrito, 2) == Decimal(tarifa)
+E       AssertionError: assert Decimal('20.00') == Decimal('7.50')
+E        +  where Decimal('20.00') = <function calcular_costo_delivery at 0x0000020104226980>(' JOSE LUIS  BUSTAMANTE Y RIVERO ', 2)
+E        +  and   Decimal('7.50') = Decimal('7.50')
+
+tests\test_hu_delivery.py:36: AssertionError
+____ test_tarifa_fija_por_distrito[Jos\xe9 Luis Bustamante y Rivero-7.50] _____
+
+calcular = <function calcular_costo_delivery at 0x0000020104226980>
+distrito = 'José Luis Bustamante y Rivero', tarifa = '7.50'
+
+    @pytest.mark.parametrize(
+        ("distrito", "tarifa"),
+        [
+            ("Cercado", "5.50"),
+            ("Yanahuara", "6.00"),
+            (" JOSE LUIS  BUSTAMANTE Y RIVERO ", "7.50"),
+            ("José Luis Bustamante y Rivero", "7.50"),
+        ],
+    )
+    def test_tarifa_fija_por_distrito(calcular, distrito, tarifa):
+>       assert calcular(distrito, 2) == Decimal(tarifa)
+E       AssertionError: assert Decimal('20.00') == Decimal('7.50')
+E        +  where Decimal('20.00') = <function calcular_costo_delivery at 0x0000020104226980>('José Luis Bustamante y Rivero', 2)
+E        +  and   Decimal('7.50') = Decimal('7.50')
+
+tests\test_hu_delivery.py:36: AssertionError
+____________________ test_distrito_invalido[Sin cobertura] ____________________
+
+calcular = <function calcular_costo_delivery at 0x0000020104226980>
+distrito = 'Sin cobertura'
+
+    @pytest.mark.parametrize("distrito", ["Sin cobertura", " ", None])
+    def test_distrito_invalido(calcular, distrito):
+>       with pytest.raises(ValueError, match="distrito"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_hu_delivery.py:41: Failed
+__________________________ test_distrito_invalido[ ] __________________________
+
+calcular = <function calcular_costo_delivery at 0x0000020104226980>
+distrito = ' '
+
+    @pytest.mark.parametrize("distrito", ["Sin cobertura", " ", None])
+    def test_distrito_invalido(calcular, distrito):
+>       with pytest.raises(ValueError, match="distrito"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_hu_delivery.py:41: Failed
+________________________ test_distrito_invalido[None] _________________________
+
+calcular = <function calcular_costo_delivery at 0x0000020104226980>
+distrito = None
+
+    @pytest.mark.parametrize("distrito", ["Sin cobertura", " ", None])
+    def test_distrito_invalido(calcular, distrito):
+        with pytest.raises(ValueError, match="distrito"):
+>           calcular(distrito, 1)
+
+tests\test_hu_delivery.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+distrito = None, cantidad = 1
+
+    def calcular_costo_delivery(distrito: str, cantidad: int) -> Decimal:
+        """Estima el costo de envío según el distrito y el número de platos."""
+>       tarifa = _TARIFAS.get(distrito.strip().lower(), Decimal("10.00"))
+                              ^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'strip'
+
+src\pedidos\delivery.py:14: AttributeError
+__________________________ test_cantidad_invalida[0] __________________________
+
+calcular = <function calcular_costo_delivery at 0x0000020104226980>
+cantidad = 0
+
+    @pytest.mark.parametrize("cantidad", [0, -1, 1.5, True])
+    def test_cantidad_invalida(calcular, cantidad):
+>       with pytest.raises(ValueError, match="cantidad"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_hu_delivery.py:47: Failed
+_________________________ test_cantidad_invalida[-1] __________________________
+
+calcular = <function calcular_costo_delivery at 0x0000020104226980>
+cantidad = -1
+
+    @pytest.mark.parametrize("cantidad", [0, -1, 1.5, True])
+    def test_cantidad_invalida(calcular, cantidad):
+>       with pytest.raises(ValueError, match="cantidad"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_hu_delivery.py:47: Failed
+_________________________ test_cantidad_invalida[1.5] _________________________
+
+calcular = <function calcular_costo_delivery at 0x0000020104226980>
+cantidad = 1.5
+
+    @pytest.mark.parametrize("cantidad", [0, -1, 1.5, True])
+    def test_cantidad_invalida(calcular, cantidad):
+        with pytest.raises(ValueError, match="cantidad"):
+>           calcular("Cercado", cantidad)
+
+tests\test_hu_delivery.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+distrito = 'Cercado', cantidad = 1.5
+
+    def calcular_costo_delivery(distrito: str, cantidad: int) -> Decimal:
+        """Estima el costo de envío según el distrito y el número de platos."""
+        tarifa = _TARIFAS.get(distrito.strip().lower(), Decimal("10.00"))
+>       return tarifa * cantidad
+               ^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'decimal.Decimal' and 'float'
+
+src\pedidos\delivery.py:15: TypeError
+________________________ test_cantidad_invalida[True] _________________________
+
+calcular = <function calcular_costo_delivery at 0x0000020104226980>
+cantidad = True
+
+    @pytest.mark.parametrize("cantidad", [0, -1, 1.5, True])
+    def test_cantidad_invalida(calcular, cantidad):
+>       with pytest.raises(ValueError, match="cantidad"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_hu_delivery.py:47: Failed
+_________________________ test_cotizacion_idempotente _________________________
+
+pedido = Pedido(cliente=Cliente(nombre='Cliente ficticio', telefono='000000000', distrito='Cercado', id=UUID('16cee5f0-a8cc-490...ime(2026, 12, 5, 15, 56, 17, 239765), id=UUID('bb5fb8ed-4fc7-4cec-8e20-32d32baaa7ac'), costo_delivery=Decimal('10.00'))
+
+    def test_cotizacion_idempotente(pedido):
+>       assert pedido.cotizar_delivery() == Decimal("45.50")
+E       AssertionError: assert Decimal('50.00') == Decimal('45.50')
+E        +  where Decimal('50.00') = cotizar_delivery()
+E        +    where cotizar_delivery = Pedido(cliente=Cliente(nombre='Cliente ficticio', telefono='000000000', distrito='Cercado', id=UUID('16cee5f0-a8cc-490...ime(2026, 12, 5, 15, 56, 17, 239765), id=UUID('bb5fb8ed-4fc7-4cec-8e20-32d32baaa7ac'), costo_delivery=Decimal('10.00')).cotizar_delivery
+E        +  and   Decimal('45.50') = Decimal('45.50')
+
+tests\test_hu_delivery.py:52: AssertionError
+________________ test_fallo_conserva_cotizacion_previa[vacio] _________________
+
+pedido = Pedido(cliente=Cliente(nombre='Cliente ficticio', telefono='000000000', distrito='Cercado', id=UUID('b7ca73cd-6dbd-4be...time(2026, 12, 5, 15, 56, 17, 251611), id=UUID('5246f50a-c937-46eb-b081-d305223c40f3'), costo_delivery=Decimal('0.00'))
+problema = 'vacio'
+
+    @pytest.mark.parametrize("problema", ["vacio", "cantidad", "distrito"])
+    def test_fallo_conserva_cotizacion_previa(pedido, problema):
+        pedido.costo_delivery = Decimal("2.00")
+        pedido.calcular_total()
+        if problema == "vacio":
+            pedido.lineas.clear()
+        elif problema == "cantidad":
+            pedido.agregar_linea(pedido.lineas[0].plato, 1)
+            pedido.lineas[1].cantidad = 0
+        else:
+            pedido.cliente.distrito = "Sin cobertura"
+>       with pytest.raises(ValueError, match="distrito|cantidad"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_hu_delivery.py:68: Failed
+_______________ test_fallo_conserva_cotizacion_previa[cantidad] _______________
+
+pedido = Pedido(cliente=Cliente(nombre='Cliente ficticio', telefono='000000000', distrito='Cercado', id=UUID('818c695c-a6ca-492...ime(2026, 12, 5, 15, 56, 17, 281655), id=UUID('850abe6f-0f20-45b6-a661-abc645ea2f33'), costo_delivery=Decimal('10.00'))
+problema = 'cantidad'
+
+    @pytest.mark.parametrize("problema", ["vacio", "cantidad", "distrito"])
+    def test_fallo_conserva_cotizacion_previa(pedido, problema):
+        pedido.costo_delivery = Decimal("2.00")
+        pedido.calcular_total()
+        if problema == "vacio":
+            pedido.lineas.clear()
+        elif problema == "cantidad":
+            pedido.agregar_linea(pedido.lineas[0].plato, 1)
+            pedido.lineas[1].cantidad = 0
+        else:
+            pedido.cliente.distrito = "Sin cobertura"
+>       with pytest.raises(ValueError, match="distrito|cantidad"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_hu_delivery.py:68: Failed
+_______________ test_fallo_conserva_cotizacion_previa[distrito] _______________
+
+pedido = Pedido(cliente=Cliente(nombre='Cliente ficticio', telefono='000000000', distrito='Sin cobertura', id=UUID('4dcd601d-71...ime(2026, 12, 5, 15, 56, 17, 299386), id=UUID('4d124d03-144c-4f60-88d1-d925045500cd'), costo_delivery=Decimal('20.00'))
+problema = 'distrito'
+
+    @pytest.mark.parametrize("problema", ["vacio", "cantidad", "distrito"])
+    def test_fallo_conserva_cotizacion_previa(pedido, problema):
+        pedido.costo_delivery = Decimal("2.00")
+        pedido.calcular_total()
+        if problema == "vacio":
+            pedido.lineas.clear()
+        elif problema == "cantidad":
+            pedido.agregar_linea(pedido.lineas[0].plato, 1)
+            pedido.lineas[1].cantidad = 0
+        else:
+            pedido.cliente.distrito = "Sin cobertura"
+>       with pytest.raises(ValueError, match="distrito|cantidad"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_hu_delivery.py:68: Failed
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.3-final-0 _______________
+
+Coverage JSON written to file C:\Users\User\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{b32fa699-0a7d-4c4a-9c2c-f7fd5943cd42}\Temp\tmpmpyf3rsc\cobertura.json
+=========================== short test summary info ===========================
+FAILED tests/test_hu_delivery.py::test_tarifa_fija_por_distrito[Cercado-5.50]
+FAILED tests/test_hu_delivery.py::test_tarifa_fija_por_distrito[Yanahuara-6.00]
+FAILED tests/test_hu_delivery.py::test_tarifa_fija_por_distrito[ JOSE LUIS  BUSTAMANTE Y RIVERO -7.50]
+FAILED tests/test_hu_delivery.py::test_tarifa_fija_por_distrito[Jos\xe9 Luis Bustamante y Rivero-7.50]
+FAILED tests/test_hu_delivery.py::test_distrito_invalido[Sin cobertura] - Fai...
+FAILED tests/test_hu_delivery.py::test_distrito_invalido[ ] - Failed: DID NOT...
+FAILED tests/test_hu_delivery.py::test_distrito_invalido[None] - AttributeErr...
+FAILED tests/test_hu_delivery.py::test_cantidad_invalida[0] - Failed: DID NOT...
+FAILED tests/test_hu_delivery.py::test_cantidad_invalida[-1] - Failed: DID NO...
+FAILED tests/test_hu_delivery.py::test_cantidad_invalida[1.5] - TypeError: un...
+FAILED tests/test_hu_delivery.py::test_cantidad_invalida[True] - Failed: DID ...
+FAILED tests/test_hu_delivery.py::test_cotizacion_idempotente - AssertionErro...
+FAILED tests/test_hu_delivery.py::test_fallo_conserva_cotizacion_previa[vacio]
+FAILED tests/test_hu_delivery.py::test_fallo_conserva_cotizacion_previa[cantidad]
+FAILED tests/test_hu_delivery.py::test_fallo_conserva_cotizacion_previa[distrito]
+============================= 15 failed in 0.69s ==============================
+[PASA] Cobertura de líneas (≥85%) — 100.0%
+[PASA] Ruff — All checks passed!
+[PASA] Bandit — 
+[PASA] Radon (máximo B) — A (1)
+[PASA] Secretos — 0 coincidencias
+[PASA] Cobertura de ramas (≥90%) — 100.0% (0/0)
+Resultado: 7/8 compuertas aprobadas
