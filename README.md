@@ -499,7 +499,7 @@ El [experimento de productividad](docs/lab12/experimento.md) está preparado. La
 Verificación local:
 
 ```sh
-python -m pip install -r calidad/requirements.txt
+python -m pip install -r calidad/requirements.txt -r prompts/requirements.txt
 python -m pytest -q
 python calidad/verificar.py --ramas
 ```
