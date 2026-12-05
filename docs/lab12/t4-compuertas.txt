@@ -15,7 +15,7 @@ Coverage JSON written to file C:\Users\User\AppData\Local\Packages\openai.codex_
 ============================= 15 passed in 0.34s ==============================
 [PASA] Cobertura de líneas (≥85%) — 100.0%
 [PASA] Ruff — All checks passed!
-[PASA] Bandit — 
+[PASA] Bandit —
 [PASA] Radon (máximo B) — A (5)
 [PASA] Secretos — 0 coincidencias
 Resultado: 7/7 compuertas aprobadas

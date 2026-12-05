@@ -25,7 +25,7 @@ Coverage JSON written to file C:\Users\User\AppData\Local\Packages\openai.codex_
     |
 
 Found 1 error.
-[PASA] Bandit — 
+[PASA] Bandit —
 [PASA] Radon (máximo B) — A (4)
 [PASA] Secretos — 0 coincidencias
 Resultado: 5/7 compuertas aprobadas

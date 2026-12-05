@@ -97,7 +97,7 @@ FAILED tests/test_hu_delivery.py::test_fallo_conserva_cotizacion_previa[distrito
 ======================== 4 failed, 11 passed in 0.32s =========================
 [PASA] Cobertura de líneas (≥85%) — 100.0%
 [PASA] Ruff — All checks passed!
-[PASA] Bandit — 
+[PASA] Bandit —
 [PASA] Radon (máximo B) — B (7)
 [PASA] Secretos — 0 coincidencias
 Resultado: 6/7 compuertas aprobadas

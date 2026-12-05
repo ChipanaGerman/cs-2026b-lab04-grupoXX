@@ -127,7 +127,7 @@ distrito = None
         with pytest.raises(ValueError, match="distrito"):
 >           calcular(distrito, 1)
 
-tests\test_hu_delivery.py:42: 
+tests\test_hu_delivery.py:42:
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 distrito = None, cantidad = 1
@@ -173,7 +173,7 @@ cantidad = 1.5
         with pytest.raises(ValueError, match="cantidad"):
 >           calcular("Cercado", cantidad)
 
-tests\test_hu_delivery.py:48: 
+tests\test_hu_delivery.py:48:
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 distrito = 'Cercado', cantidad = 1.5
@@ -296,7 +296,7 @@ FAILED tests/test_hu_delivery.py::test_fallo_conserva_cotizacion_previa[distrito
 ============================= 15 failed in 0.69s ==============================
 [PASA] Cobertura de líneas (≥85%) — 100.0%
 [PASA] Ruff — All checks passed!
-[PASA] Bandit — 
+[PASA] Bandit —
 [PASA] Radon (máximo B) — A (1)
 [PASA] Secretos — 0 coincidencias
 [PASA] Cobertura de ramas (≥90%) — 100.0% (0/0)

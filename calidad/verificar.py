@@ -3,6 +3,7 @@
 import argparse
 import ast
 import json
+import os
 import re
 import subprocess
 import sys
@@ -15,10 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SECRET = re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{24,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
 
 
-def ejecutar(*argumentos):
+def ejecutar(*argumentos, entorno=None):
     resultado = subprocess.run(
         [sys.executable, "-m", *argumentos], cwd=ROOT, check=False,
-        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        capture_output=True, text=True, encoding="utf-8", errors="replace", env=entorno,
     )
     return resultado.returncode == 0, resultado.stdout + resultado.stderr
 
@@ -48,6 +49,7 @@ def compuertas(modulo, pruebas, ramas):
         pasa, salida = ejecutar(
             "pytest", "-q", "-p", "no:cacheprovider", pruebas, f"--cov={modulo}",
             "--cov-branch", f"--cov-report=json:{reporte}",
+            entorno={**os.environ, "COVERAGE_FILE": str(Path(temporal) / ".coverage")},
         )
         yield "Pruebas", pasa, salida.strip()
         totales = json.loads(reporte.read_text(encoding="utf-8"))["totals"] if reporte.exists() else {}
@@ -78,7 +80,7 @@ def main():
     resultados = list(compuertas(args.modulo, args.pruebas, args.ramas))
     for nombre, pasa, detalle in resultados:
         estado = "PASA" if pasa else "FALLA"
-        print(f"[{estado}] {nombre} — {detalle}")
+        print(f"[{estado}] {nombre}" + (f" — {detalle}" if detalle else ""))
     aprobadas = sum(pasa for _, pasa, _ in resultados)
     print(f"Resultado: {aprobadas}/{len(resultados)} compuertas aprobadas")
     return int(aprobadas != len(resultados))
