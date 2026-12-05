@@ -1,7 +1,7 @@
 """Tarifas de delivery por distrito, expresadas en soles."""
 
 from decimal import Decimal
-from unicodedata import normalize
+from unicodedata import combining, normalize
 
 _TARIFAS = {
     "cercado": Decimal("5.50"),
@@ -12,10 +12,13 @@ _TARIFAS = {
 
 def calcular_costo_delivery(distrito: str, cantidad: int) -> Decimal:
     """Devuelve la tarifa fija del distrito."""
+    if type(cantidad) is not int or cantidad <= 0:
+        raise ValueError("La cantidad debe ser un entero positivo")
     if not isinstance(distrito, str):
         raise ValueError("El distrito debe ser un texto")
     texto = normalize("NFKD", distrito.casefold())
-    nombre = " ".join(texto.encode("ascii", "ignore").decode("ascii").split())
+    sin_acentos = "".join(caracter for caracter in texto if not combining(caracter))
+    nombre = " ".join(sin_acentos.split())
     try:
         return _TARIFAS[nombre]
     except KeyError:
