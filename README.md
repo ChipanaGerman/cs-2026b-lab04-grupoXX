@@ -482,3 +482,24 @@ Conectar con VS Code y Copilot en modo Agent usando [.vscode/mcp.json](.vscode/m
 ![Secuencia generada desde tráfico JSON-RPC real](agentes/mcp/trazas/negocio.svg)
 
 E4: 14 mensajes, 8327 bytes y un error corregido. Optimización del catálogo: 629 → 619 tokens estimados por longitud. Versionado de entrega: `v1.1-mcp`; revisar la matriz para distinguir evidencias realizadas de actividades externas pendientes.
+
+## Desarrollo asistido por IA (Lab 12)
+
+La [HU-12](specs/hu-delivery/spec.md) cotiza el delivery por distrito desde un pedido. Se trabajó con especificación, pruebas en rojo antes del código, una tarea por commit y verificación automática. Las tarifas son ficticias.
+
+```mermaid
+flowchart LR
+    A["Borrador<br/>7 de 8 compuertas · 0 de 15 pruebas"] --> B["Versión final<br/>8 de 8 compuertas · 15 de 15 pruebas"]
+```
+
+La suite completa registró 97 pruebas aprobadas. Consulta la [comparación de compuertas](docs/lab12/compuertas.md), la [sesión](docs/lab12/sesion-ia.md), la [bitácora](docs/lab12/bitacora-ia.md), la [revisión](docs/lab12/revision-pr.md), el [cuestionario](docs/lab12/cuestionario.md) y el [ADR-012](docs/architecture/adr/012-uso-de-ia.md).
+
+El [experimento de productividad](docs/lab12/experimento.md) está preparado. Las seis mediciones de los integrantes siguen pendientes. El [Reto B](docs/lab12/reto-b.md) demuestra /nueva-historia con la cotización del recojo en local.
+
+Verificación local:
+
+```sh
+python -m pip install -r calidad/requirements.txt
+python -m pytest -q
+python calidad/verificar.py --ramas
+```
