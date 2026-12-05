@@ -11,4 +11,12 @@
 - [DORA 2025](https://dora.dev/insights/managing-ai-dependency/) reportó un 80 % de mejora percibida y un 30 % de poca o ninguna confianza en el código generado.
 - [METR 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) midió un aumento del 19 % en el tiempo en su ensayo con desarrolladores experimentados.
 - Tres participantes, tareas distintas y el aprendizaje entre rondas limitan la comparación. Registrar además interrupciones y versión del asistente.
-- Estado: seis ejecuciones pendientes. El efecto local todavía no puede calcularse.
+- Estado: Leonardo reportó dos rondas. Faltan cuatro mediciones y la evidencia de las ocho compuertas del protocolo para las rondas reportadas.
+
+## Resultados reportados por Leonardo
+
+Los conteos del CSV corresponden a las tres comprobaciones reportadas (lint, pruebas unitarias y build). T-A pasó 3/3 al primer intento. Para T-B se registró 1/3 al interpretar los dos fallos reportados (lint y una prueba) como los únicos del primer intento. Leonardo indicó que corrigió ambos en el segundo intento. Estos conteos aún requieren contraste con la salida de las ocho compuertas del protocolo.
+
+En T-A, la revisión cruzada encontró un caso de valores nulos sin validar en un parámetro opcional. En T-B encontró un manejo incompleto de excepción y una variable sin usar. Leonardo indicó que puede explicar el código de ambas rondas.
+
+La diferencia de tiempo reportada por Leonardo es 38 − 64 = −26 minutos (con IA menos sin IA). La mediana del equipo queda pendiente.

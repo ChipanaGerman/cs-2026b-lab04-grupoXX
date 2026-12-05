@@ -1,6 +1,6 @@
 integrante,tarea,condicion,orden,minutos,iteraciones_ia,compuertas_primer_intento,defectos_revision,comprende_codigo,estado
-Leonardo,T-A,con IA,1,,,,,,pendiente
-Leonardo,T-B,sin IA,2,,,,,,pendiente
+Leonardo,T-A,con IA,1,38,6,3/3,1,sí,reportado
+Leonardo,T-B,sin IA,2,64,0,1/3,2,sí,reportado
 Giovanni,T-A,sin IA,1,,,,,,pendiente
 Giovanni,T-B,con IA,2,,,,,,pendiente
 German,T-B,sin IA,1,,,,,,pendiente

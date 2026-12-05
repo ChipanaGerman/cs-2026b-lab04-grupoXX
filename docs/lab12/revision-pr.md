@@ -10,3 +10,5 @@ Se aplicó la [lista de revisión](../../calidad/revision_pr.md) al cambio local
 | Integración | La suite local y las compuertas pasan. | Aprobación humana pendiente |
 
 La comparación se completa cuando otro integrante revise el PR con la lista y registre sus hallazgos. La fusión requiere revisión humana y CI verde.
+
+La [comprobación técnica publicada en el PR #17](https://github.com/ChipanaGerman/cs-2026b-lab04-grupoXX/pull/17#issuecomment-7447202336) registra 15 pruebas de aceptación y 8 compuertas aprobadas para el commit `3eea9bd`. La comparación con la revisión humana sigue pendiente de una revisión publicada y verificable.
