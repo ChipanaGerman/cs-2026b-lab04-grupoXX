@@ -18,6 +18,8 @@ from enum import Enum
 from typing import List, Optional
 from uuid import UUID
 
+from src.pedidos.delivery import calcular_costo_delivery, validar_cantidad
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Enumeraciones
@@ -148,6 +150,14 @@ class Pedido:
             precio_unitario=plato.precio_unitario,
         )
         self.lineas.append(linea)
+
+    def cotizar_delivery(self) -> Decimal:
+        """Actualiza el cargo de delivery y devuelve el total cotizado."""
+        for linea in self.lineas:
+            validar_cantidad(linea.cantidad)
+        cantidad = sum(linea.cantidad for linea in self.lineas)
+        self.costo_delivery = calcular_costo_delivery(self.cliente.distrito, cantidad)
+        return self.calcular_total()
 
     def calcular_total(self) -> Decimal:
         """Calcula y almacena el total del pedido."""
