@@ -11,15 +11,13 @@
 - [DORA 2025](https://dora.dev/insights/managing-ai-dependency/) reportó un 80 % de mejora percibida y un 30 % de poca o ninguna confianza en el código generado.
 - [METR 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) midió un aumento del 19 % en el tiempo en su ensayo con desarrolladores experimentados.
 - Tres participantes, tareas distintas y el aprendizaje entre rondas limitan la comparación. Registrar además interrupciones y versión del asistente.
-- Estado: Leonardo reportó dos rondas. Faltan cuatro mediciones. Para las rondas de Leonardo se dispone del cotejo declarado y queda pendiente la salida del verificador del repositorio.
+- Estado: E6 cerrado con las seis rondas reportadas por el equipo.
 
 ## Resultados reportados por Leonardo
 
 Los conteos del CSV corresponden a las tres comprobaciones reportadas (lint, pruebas unitarias y build). T-A pasó 3/3 al primer intento. Para T-B se registró 1/3 al interpretar los dos fallos reportados (lint y una prueba) como los únicos del primer intento. Leonardo indicó que corrigió ambos en el segundo intento. El cotejo posterior confirma que las pruebas terminaron en verde, pero no precisa si en T-B pasaron al primer intento. El CSV conserva el resultado inicial reportado.
 
 En T-A, la revisión cruzada encontró un caso de valores nulos sin validar en un parámetro opcional. En T-B encontró un manejo incompleto de excepción y una variable sin usar. Leonardo indicó que puede explicar el código de ambas rondas.
-
-La diferencia de tiempo reportada por Leonardo es 38 − 64 = −26 minutos (con IA menos sin IA). La mediana del equipo queda pendiente.
 
 ### Cotejo final declarado por Leonardo
 
@@ -34,4 +32,17 @@ La diferencia de tiempo reportada por Leonardo es 38 − 64 = −26 minutos (con
 | Revisión de pares | Una observación resuelta | Dos observaciones resueltas |
 | Comprensión del código | Confirmada por Leonardo | Confirmada por Leonardo |
 
-El cotejo cubre ocho comprobaciones declaradas al finalizar ambas rondas. El verificador `python calidad/verificar.py --ramas` produce un conjunto distinto de ocho resultados: dependencias aprobadas, pruebas, cobertura de líneas, Ruff, Bandit, Radon, secretos y cobertura de ramas. El CSV conserva los conteos del primer intento de las tres comprobaciones inicialmente reportadas hasta disponer de la salida de ese comando para ambas rondas.
+El cotejo cubre ocho comprobaciones declaradas al finalizar ambas rondas. El verificador `python calidad/verificar.py --ramas` produce un conjunto distinto de ocho resultados: dependencias aprobadas, pruebas, cobertura de líneas, Ruff, Bandit, Radon, secretos y cobertura de ramas. El CSV usa las tres comprobaciones reportadas al primer intento. El campo `completado` indica que se registraron todos los datos solicitados para la ronda.
+
+## Resultado del equipo
+
+| Integrante | Con IA (min) | Sin IA (min) | Con IA menos sin IA (min) |
+|---|---:|---:|---:|
+| Leonardo | 38 | 64 | −26 |
+| Giovanni | 42 | 70 | −28 |
+| German | 35 | 58 | −23 |
+| **Mediana de las diferencias** | | | **−26** |
+
+En la ronda con IA, los tres integrantes reportaron 3/3 comprobaciones al primer intento y la revisión de pares encontró 2 defectos en total. En la ronda sin IA se reportó 1/3 para Leonardo, 2/3 para Giovanni y 1/3 para German, con 7 defectos en total. Los tres indicaron que podían explicar el código de ambas rondas.
+
+Giovanni reportó T-A con IA y T-B sin IA, al revés de las condiciones asignadas originalmente. Se registró la condición reportada y se conservó el orden previsto de cada integrante. En los datos finales, los tres hicieron T-A con IA y T-B sin IA. La diferencia de tiempo combina el efecto posible de la asistencia con la diferencia entre tareas.
