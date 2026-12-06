@@ -1,0 +1,103 @@
+[PASA] Dependencias aprobadas — []
+[FALLA] Pruebas — ============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\User\German_UNSA\TERCER_ANIO\B\CONSTRUCCION_SOFTWARE\Labs\Lab4\cs-2026b-lab04-grupoXX
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 15 items
+
+tests\test_hu_delivery.py ...........FFFF                                [100%]
+
+================================== FAILURES ===================================
+_________________________ test_cotizacion_idempotente _________________________
+
+pedido = Pedido(cliente=Cliente(nombre='Cliente ficticio', telefono='000000000', distrito='Cercado', id=UUID('6b0c0553-1391-44e...etime(2026, 12, 5, 15, 54, 8, 495623), id=UUID('5d8e63c6-cca9-4194-9ccc-f0fc157437f9'), costo_delivery=Decimal('0.00'))
+
+    def test_cotizacion_idempotente(pedido):
+>       assert pedido.cotizar_delivery() == Decimal("45.50")
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Pedido' object has no attribute 'cotizar_delivery'. Did you mean: 'costo_delivery'?
+
+tests\test_hu_delivery.py:52: AttributeError
+________________ test_fallo_conserva_cotizacion_previa[vacio] _________________
+
+pedido = Pedido(cliente=Cliente(nombre='Cliente ficticio', telefono='000000000', distrito='Cercado', id=UUID('b04e1ebd-8483-48a...etime(2026, 12, 5, 15, 54, 8, 524279), id=UUID('38f3a2cb-e691-419e-a940-c1da4b6c65aa'), costo_delivery=Decimal('2.00'))
+problema = 'vacio'
+
+    @pytest.mark.parametrize("problema", ["vacio", "cantidad", "distrito"])
+    def test_fallo_conserva_cotizacion_previa(pedido, problema):
+        pedido.costo_delivery = Decimal("2.00")
+        pedido.calcular_total()
+        if problema == "vacio":
+            pedido.lineas.clear()
+        elif problema == "cantidad":
+            pedido.agregar_linea(pedido.lineas[0].plato, 1)
+            pedido.lineas[1].cantidad = 0
+        else:
+            pedido.cliente.distrito = "Sin cobertura"
+        with pytest.raises(ValueError, match="distrito|cantidad"):
+>           pedido.cotizar_delivery()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Pedido' object has no attribute 'cotizar_delivery'. Did you mean: 'costo_delivery'?
+
+tests\test_hu_delivery.py:69: AttributeError
+_______________ test_fallo_conserva_cotizacion_previa[cantidad] _______________
+
+pedido = Pedido(cliente=Cliente(nombre='Cliente ficticio', telefono='000000000', distrito='Cercado', id=UUID('c53a89a8-e078-454...etime(2026, 12, 5, 15, 54, 8, 534342), id=UUID('9368ae4f-0e2d-4b85-8f0f-05e6acaa2ef4'), costo_delivery=Decimal('2.00'))
+problema = 'cantidad'
+
+    @pytest.mark.parametrize("problema", ["vacio", "cantidad", "distrito"])
+    def test_fallo_conserva_cotizacion_previa(pedido, problema):
+        pedido.costo_delivery = Decimal("2.00")
+        pedido.calcular_total()
+        if problema == "vacio":
+            pedido.lineas.clear()
+        elif problema == "cantidad":
+            pedido.agregar_linea(pedido.lineas[0].plato, 1)
+            pedido.lineas[1].cantidad = 0
+        else:
+            pedido.cliente.distrito = "Sin cobertura"
+        with pytest.raises(ValueError, match="distrito|cantidad"):
+>           pedido.cotizar_delivery()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Pedido' object has no attribute 'cotizar_delivery'. Did you mean: 'costo_delivery'?
+
+tests\test_hu_delivery.py:69: AttributeError
+_______________ test_fallo_conserva_cotizacion_previa[distrito] _______________
+
+pedido = Pedido(cliente=Cliente(nombre='Cliente ficticio', telefono='000000000', distrito='Sin cobertura', id=UUID('084574db-72...etime(2026, 12, 5, 15, 54, 8, 547318), id=UUID('01710346-2900-44f1-8790-3d6c50c1b58a'), costo_delivery=Decimal('2.00'))
+problema = 'distrito'
+
+    @pytest.mark.parametrize("problema", ["vacio", "cantidad", "distrito"])
+    def test_fallo_conserva_cotizacion_previa(pedido, problema):
+        pedido.costo_delivery = Decimal("2.00")
+        pedido.calcular_total()
+        if problema == "vacio":
+            pedido.lineas.clear()
+        elif problema == "cantidad":
+            pedido.agregar_linea(pedido.lineas[0].plato, 1)
+            pedido.lineas[1].cantidad = 0
+        else:
+            pedido.cliente.distrito = "Sin cobertura"
+        with pytest.raises(ValueError, match="distrito|cantidad"):
+>           pedido.cotizar_delivery()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Pedido' object has no attribute 'cotizar_delivery'. Did you mean: 'costo_delivery'?
+
+tests\test_hu_delivery.py:69: AttributeError
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.3-final-0 _______________
+
+Coverage JSON written to file C:\Users\User\AppData\Local\Temp\tmp4_9ceg7m\cobertura.json
+=========================== short test summary info ===========================
+FAILED tests/test_hu_delivery.py::test_cotizacion_idempotente - AttributeErro...
+FAILED tests/test_hu_delivery.py::test_fallo_conserva_cotizacion_previa[vacio]
+FAILED tests/test_hu_delivery.py::test_fallo_conserva_cotizacion_previa[cantidad]
+FAILED tests/test_hu_delivery.py::test_fallo_conserva_cotizacion_previa[distrito]
+======================== 4 failed, 11 passed in 0.32s =========================
+[PASA] Cobertura de líneas (≥85%) — 100.0%
+[PASA] Ruff — All checks passed!
+[PASA] Bandit —
+[PASA] Radon (máximo B) — B (7)
+[PASA] Secretos — 0 coincidencias
+Resultado: 6/7 compuertas aprobadas

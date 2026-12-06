@@ -1,0 +1,21 @@
+[PASA] Dependencias aprobadas — []
+[PASA] Pruebas — ============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\User\German_UNSA\TERCER_ANIO\B\CONSTRUCCION_SOFTWARE\Labs\Lab4\cs-2026b-lab04-grupoXX
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 15 items
+
+tests\test_hu_delivery.py ...............                                [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.3-final-0 _______________
+
+Coverage JSON written to file C:\Users\User\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{148a9438-ffb2-46a6-a1f1-aa87a56e900f}\Temp\tmpyfhh0fqm\cobertura.json
+============================= 15 passed in 0.34s ==============================
+[PASA] Cobertura de líneas (≥85%) — 100.0%
+[PASA] Ruff — All checks passed!
+[PASA] Bandit —
+[PASA] Radon (máximo B) — A (5)
+[PASA] Secretos — 0 coincidencias
+Resultado: 7/7 compuertas aprobadas

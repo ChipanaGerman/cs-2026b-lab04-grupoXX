@@ -1,0 +1,31 @@
+[PASA] Dependencias aprobadas — []
+[PASA] Pruebas — ============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\User\German_UNSA\TERCER_ANIO\B\CONSTRUCCION_SOFTWARE\Labs\Lab4\cs-2026b-lab04-grupoXX
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 2 items
+
+tests\test_issue_01.py ..                                                [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.3-final-0 _______________
+
+Coverage JSON written to file C:\Users\User\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{a142d769-a279-4ffe-9ded-c692c24a8bfe}\Temp\tmph7bcb5bw\cobertura.json
+============================== 2 passed in 0.38s ==============================
+[FALLA] Cobertura de líneas (≥85%) — 68.2%
+[FALLA] Ruff — E741 Ambiguous variable name: `l`
+   --> src\pedidos\dominio.py:154:54
+    |
+152 |     def calcular_total(self) -> Decimal:
+153 |         """Calcula y almacena el total del pedido."""
+154 |         self.total_calculado = sum((l.subtotal() for l in self.lineas), Decimal("0.00")) + self.costo_delivery
+    |                                                      ^
+155 |         return self.total_calculado
+    |
+
+Found 1 error.
+[PASA] Bandit —
+[PASA] Radon (máximo B) — A (4)
+[PASA] Secretos — 0 coincidencias
+Resultado: 5/7 compuertas aprobadas

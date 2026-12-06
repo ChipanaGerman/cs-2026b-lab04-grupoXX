@@ -1,0 +1,58 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\User\German_UNSA\TERCER_ANIO\B\CONSTRUCCION_SOFTWARE\Labs\Lab4\cs-2026b-lab04-grupoXX
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 15 items
+
+tests\test_hu_delivery.py EEEEEEEEEEEFFFF                                [100%]
+
+=================================== ERRORS ====================================
+________ ERROR at setup of test_tarifa_fija_por_distrito[Cercado-5.50] ________
+E   ModuleNotFoundError: No module named 'src.pedidos.delivery'
+_______ ERROR at setup of test_tarifa_fija_por_distrito[Yanahuara-6.00] _______
+E   ModuleNotFoundError: No module named 'src.pedidos.delivery'
+_ ERROR at setup of test_tarifa_fija_por_distrito[ JOSE LUIS  BUSTAMANTE Y RIVERO -7.50] _
+E   ModuleNotFoundError: No module named 'src.pedidos.delivery'
+_ ERROR at setup of test_tarifa_fija_por_distrito[Jos\xe9 Luis Bustamante y Rivero-7.50] _
+E   ModuleNotFoundError: No module named 'src.pedidos.delivery'
+___________ ERROR at setup of test_distrito_invalido[Sin cobertura] ___________
+E   ModuleNotFoundError: No module named 'src.pedidos.delivery'
+_________________ ERROR at setup of test_distrito_invalido[ ] _________________
+E   ModuleNotFoundError: No module named 'src.pedidos.delivery'
+_______________ ERROR at setup of test_distrito_invalido[None] ________________
+E   ModuleNotFoundError: No module named 'src.pedidos.delivery'
+_________________ ERROR at setup of test_cantidad_invalida[0] _________________
+E   ModuleNotFoundError: No module named 'src.pedidos.delivery'
+________________ ERROR at setup of test_cantidad_invalida[-1] _________________
+E   ModuleNotFoundError: No module named 'src.pedidos.delivery'
+________________ ERROR at setup of test_cantidad_invalida[1.5] ________________
+E   ModuleNotFoundError: No module named 'src.pedidos.delivery'
+_______________ ERROR at setup of test_cantidad_invalida[True] ________________
+E   ModuleNotFoundError: No module named 'src.pedidos.delivery'
+================================== FAILURES ===================================
+E   AttributeError: 'Pedido' object has no attribute 'cotizar_delivery'. Did you mean: 'costo_delivery'?
+C:\Users\User\German_UNSA\TERCER_ANIO\B\CONSTRUCCION_SOFTWARE\Labs\Lab4\cs-2026b-lab04-grupoXX\tests\test_hu_delivery.py:52: AttributeError: 'Pedido' object has no attribute 'cotizar_delivery'. Did you mean: 'costo_delivery'?
+E   AttributeError: 'Pedido' object has no attribute 'cotizar_delivery'. Did you mean: 'costo_delivery'?
+C:\Users\User\German_UNSA\TERCER_ANIO\B\CONSTRUCCION_SOFTWARE\Labs\Lab4\cs-2026b-lab04-grupoXX\tests\test_hu_delivery.py:69: AttributeError: 'Pedido' object has no attribute 'cotizar_delivery'. Did you mean: 'costo_delivery'?
+E   AttributeError: 'Pedido' object has no attribute 'cotizar_delivery'. Did you mean: 'costo_delivery'?
+C:\Users\User\German_UNSA\TERCER_ANIO\B\CONSTRUCCION_SOFTWARE\Labs\Lab4\cs-2026b-lab04-grupoXX\tests\test_hu_delivery.py:69: AttributeError: 'Pedido' object has no attribute 'cotizar_delivery'. Did you mean: 'costo_delivery'?
+E   AttributeError: 'Pedido' object has no attribute 'cotizar_delivery'. Did you mean: 'costo_delivery'?
+C:\Users\User\German_UNSA\TERCER_ANIO\B\CONSTRUCCION_SOFTWARE\Labs\Lab4\cs-2026b-lab04-grupoXX\tests\test_hu_delivery.py:69: AttributeError: 'Pedido' object has no attribute 'cotizar_delivery'. Did you mean: 'costo_delivery'?
+=========================== short test summary info ===========================
+FAILED tests/test_hu_delivery.py::test_cotizacion_idempotente - AttributeErro...
+FAILED tests/test_hu_delivery.py::test_fallo_conserva_cotizacion_previa[vacio]
+FAILED tests/test_hu_delivery.py::test_fallo_conserva_cotizacion_previa[cantidad]
+FAILED tests/test_hu_delivery.py::test_fallo_conserva_cotizacion_previa[distrito]
+ERROR tests/test_hu_delivery.py::test_tarifa_fija_por_distrito[Cercado-5.50]
+ERROR tests/test_hu_delivery.py::test_tarifa_fija_por_distrito[Yanahuara-6.00]
+ERROR tests/test_hu_delivery.py::test_tarifa_fija_por_distrito[ JOSE LUIS  BUSTAMANTE Y RIVERO -7.50]
+ERROR tests/test_hu_delivery.py::test_tarifa_fija_por_distrito[Jos\xe9 Luis Bustamante y Rivero-7.50]
+ERROR tests/test_hu_delivery.py::test_distrito_invalido[Sin cobertura] - Modu...
+ERROR tests/test_hu_delivery.py::test_distrito_invalido[ ] - ModuleNotFoundEr...
+ERROR tests/test_hu_delivery.py::test_distrito_invalido[None] - ModuleNotFoun...
+ERROR tests/test_hu_delivery.py::test_cantidad_invalida[0] - ModuleNotFoundEr...
+ERROR tests/test_hu_delivery.py::test_cantidad_invalida[-1] - ModuleNotFoundE...
+ERROR tests/test_hu_delivery.py::test_cantidad_invalida[1.5] - ModuleNotFound...
+ERROR tests/test_hu_delivery.py::test_cantidad_invalida[True] - ModuleNotFoun...
+======================== 4 failed, 11 errors in 0.48s =========================
