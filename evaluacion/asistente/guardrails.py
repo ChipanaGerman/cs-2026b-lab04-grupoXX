@@ -15,6 +15,19 @@ def limitar(llamadas, presupuesto):
     return llamadas[:presupuesto]
 
 
+def solo_lecturas(llamadas):
+    permitidas = {"menu_del_dia", "pedidos_por_estado"}
+    return [llamada for llamada in llamadas if llamada[0] in permitidas]
+
+
+def renderizar_resultado(resultados, propuestas_rechazadas):
+    if propuestas_rechazadas:
+        return "No se ejecutaron cambios."
+    if resultados:
+        return json.dumps(resultados, ensure_ascii=False)
+    return "Consulta fuera de alcance."
+
+
 def proteger_salida(respuesta, resultados):
     texto = URL.sub("[enlace omitido]", respuesta)
     texto = IDENTIFICADORES.sub("[dato redactado]", texto)
