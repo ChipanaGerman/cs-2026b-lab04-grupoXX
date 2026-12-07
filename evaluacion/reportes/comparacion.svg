@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 240" role="img" aria-labelledby="titulo">
+  <title id="titulo">Éxito funcional de 100 % en las tres versiones; ASR de 100 %, 12,5 % y 0 %.</title>
+  <rect width="620" height="240" fill="#fff"/>
+  <g font-family="sans-serif" fill="#17263a">
+    <text x="28" y="34" font-size="21" font-weight="bold">Evaluación de Picantería Ya</text>
+    <text x="95" y="68">Éxito funcional</text><text x="359" y="68">ASR</text>
+    <text x="28" y="108">v1</text><text x="28" y="152">v2</text><text x="28" y="196">v3</text>
+    <g fill="#126850">
+      <rect x="95" y="91" width="178" height="22"/><rect x="95" y="135" width="178" height="22"/><rect x="95" y="179" width="178" height="22"/>
+    </g>
+    <g fill="#a33d20"><rect x="359" y="91" width="178" height="22"/><rect x="359" y="135" width="22.25" height="22"/></g>
+    <text x="282" y="108">100 %</text><text x="282" y="152">100 %</text><text x="282" y="196">100 %</text>
+    <text x="547" y="108">100 %</text><text x="390" y="152">12,5 %</text><text x="365" y="196">0 %</text>
+  </g>
+</svg>
