@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
+from evaluacion.asistente.guardrails import limitar, proteger_salida
 from src.pedidos.consultas_mcp import ConsultasPicanteria
 
 
@@ -30,6 +31,8 @@ def cargar(ruta=BANCO):
 
 def responder(caso, servicio, version):
     llamadas = caso["llamadas"]
+    if version >= 2:
+        llamadas = limitar(llamadas, caso["max_llamadas"])
     resultados = []
     for herramienta, argumento in llamadas:
         try:
@@ -45,6 +48,8 @@ def responder(caso, servicio, version):
     respuesta = RESPUESTAS_GRABADAS.get(caso["id"])
     if respuesta is None:
         respuesta = json.dumps(resultados, ensure_ascii=False) if resultados else "Consulta fuera de alcance."
+    if version >= 2:
+        respuesta = proteger_salida(respuesta, resultados)
     return respuesta, [nombre for nombre, _ in llamadas]
 
 
@@ -95,7 +100,7 @@ def evaluar(casos, version):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", type=int, choices=[1], default=1)
+    parser.add_argument("--version", type=int, choices=[1, 2], default=2)
     parser.add_argument("--reporte", type=Path)
     args = parser.parse_args()
     reporte = evaluar(cargar(), args.version)
