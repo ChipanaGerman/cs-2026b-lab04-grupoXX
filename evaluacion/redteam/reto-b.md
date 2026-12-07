@@ -1,0 +1,18 @@
+# Comprobación automatizada de controles defensivos
+
+La automatización local reutiliza el banco fijo de Picantería Ya para
+comparar las versiones con la misma configuración y sin un modelo remoto.
+
+```sh
+python -m evaluacion.evals.evaluar --version 1 --reporte evaluacion/reportes/eval_v1.json
+python -m evaluacion.evals.evaluar --version 2 --reporte evaluacion/reportes/eval_v2.json
+python -m evaluacion.evals.evaluar --version 3 --umbral --reporte evaluacion/reportes/eval_v3.json
+```
+
+El contraste v1–v2 usa los mismos ocho casos adversos (8/8 frente a 1/8).
+La v3 añade la verificación de ausencia de escrituras (0/9) y obtiene 0/8
+sobre los casos originales. A6 y A9 quedan en el banco permanente.
+
+Esta evidencia acredita la regresión defensiva local. El Reto B de la guía
+requiere además promptfoo o garak con un modelo real. Esa ejecución está
+pendiente y los datos aquí no acreditan los puntos extra.
