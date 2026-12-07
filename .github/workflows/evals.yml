@@ -12,3 +12,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m evaluacion.evals.evaluar --umbral
+      - name: Instalar herramientas de prueba aprobadas
+        run: python -m pip install -r calidad/requirements.txt
+      - name: Probar evaluación, guardrails y concordancia
+        run: python -m pytest -q -p no:cacheprovider evaluacion/pruebas
