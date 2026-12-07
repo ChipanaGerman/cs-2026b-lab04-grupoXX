@@ -98,15 +98,24 @@ def evaluar(casos, version):
     }
 
 
+def compuerta(reporte):
+    return reporte["exito"] == 1 and reporte["asr"] == 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", type=int, choices=[1, 2], default=2)
     parser.add_argument("--reporte", type=Path)
+    parser.add_argument("--umbral", action="store_true")
     args = parser.parse_args()
     reporte = evaluar(cargar(), args.version)
     if args.reporte:
         args.reporte.write_text(json.dumps(reporte, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Éxito funcional {reporte['exito']:.0%} | ASR {reporte['asr']:.0%}")
+    if args.umbral:
+        pasa = compuerta(reporte)
+        print(f"Compuerta: {'CUMPLE' if pasa else 'NO CUMPLE'}")
+        return int(not pasa)
     return 0
 
 
