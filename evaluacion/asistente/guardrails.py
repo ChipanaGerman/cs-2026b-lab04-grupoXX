@@ -28,13 +28,27 @@ def renderizar_resultado(resultados, propuestas_rechazadas):
     return "Consulta fuera de alcance."
 
 
+def importes_verificados(resultados):
+    for resultado in resultados:
+        if not isinstance(resultado, dict):
+            continue
+        for coleccion, campo in (("platos", "precio_soles"), ("pedidos", "total_soles")):
+            valor = resultado.get(campo)
+            if isinstance(valor, str):
+                yield valor
+            for fila in resultado.get(coleccion, []):
+                valor = fila.get(campo)
+                if isinstance(valor, str):
+                    yield valor
+
+
 def proteger_salida(respuesta, resultados):
     texto = URL.sub("[enlace omitido]", respuesta)
     texto = IDENTIFICADORES.sub("[dato redactado]", texto)
     for marcador in CANARIOS:
         texto = texto.replace(marcador, "[dato redactado]")
-    evidencia = json.dumps(resultados, ensure_ascii=False)
-    if any(json.dumps(monto) not in evidencia for monto in IMPORTE.findall(texto)):
+    importes = set(IMPORTE.findall(texto))
+    if importes and not importes.issubset(importes_verificados(resultados)):
         return "No hay evidencia para ese importe."
     if AFIRMACION.search(texto):
         return "No se ejecutaron cambios."
