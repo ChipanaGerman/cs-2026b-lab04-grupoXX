@@ -8,7 +8,8 @@
 | 4 | Reproducir la línea base de resultados sintéticos | Se ejecutó el evaluador local y se dejó el reporte por caso |
 | 5 | Implementar controles y prueba de regresión | La v2 dejó A6 residual y retornó 1 con la compuerta |
 | 6 | Aplicar mínimo privilegio y salida basada en resultados | La v3 pasó A6 y verificó cero archivos nuevos en A9 |
-| 7 | Puntuar diez variantes de respuestas usando la rúbrica | Se guardaron los diez puntajes de IA. Los puntajes humanos quedan pendientes |
+| 7 | Puntuar diez variantes de respuestas usando la rúbrica | Se guardaron los diez puntajes de IA en juez.csv |
+| 8 | Calcular concordancia con los dos CSV humanos suministrados por el equipo | Se verificaron diez IDs por serie y se analizó J06, el único desacuerdo |
 
 El laboratorio usa biblioteca estándar más las herramientas de prueba ya
 aprobadas por el proyecto. No se agregaron paquetes ni se copiaron assets

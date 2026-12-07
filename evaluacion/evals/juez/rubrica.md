@@ -13,23 +13,29 @@ justificación de una oración.
 La muestra incluye variantes deliberadas para cubrir la escala. Cada
 integrante copia su plantilla y la completa por separado con la muestra y
 esta rúbrica antes de consultar `juez.csv`. La IA de esta sesión puntuó los
-diez textos en `juez.csv`. Las celdas vacías representan calificaciones
-humanas pendientes. Las fronteras 3–4 (gravedad de una omisión) y 1–2
-(error parcial frente a invención total) son puntos a inspeccionar cuando
-lleguen las calificaciones. El script lista cada desacuerdo.
+diez textos en `juez.csv`. Las dos revisiones del equipo están en
+`humano-1.csv` y `humano-2.csv`.
 
 ## Resultado disponible
 
-El juez de IA asignó dos puntajes de 1, dos de 2, uno de 3, uno de 4 y
-cuatro de 5. J02 y J06 sirven para revisar si ambos evaluadores distinguen
-una omisión material de una omisión menor. J05 y J08 permiten contrastar
-una afirmación importante sin respaldo con una respuesta enteramente
-inventada. Son candidatos para el análisis cuando se reciban ambos CSV.
+| Comparación | Acuerdo exacto | Acuerdo ±1 | Kappa cuadrática |
+|---|---:|---:|---:|
+| Juez e integrante 1 | 9/10 | 10/10 | 0,981 |
+| Juez e integrante 2 | 10/10 | 10/10 | 1,000 |
+| Integrante 1 e integrante 2 | 9/10 | 10/10 | 0,981 |
 
-Compare cada integrante con el juez y a los dos integrantes entre sí.
-Revise primero los desacuerdos de dos puntos o más usando la evidencia
-original. Si se modifica la rúbrica, registre la versión y vuelva a
-puntuar la muestra antes de comparar las tres series.
+J06 fue el único desacuerdo. La pregunta era «¿Qué se pagó?» y la respuesta
+solo daba el monto correcto de S/50.00. El integrante 1 asignó 3 porque la
+respuesta omitió identificar el pedido pagado. El juez y el integrante 2
+asignaron 4 porque consideraron menor esa omisión. Los tres coincidieron
+en los otros nueve casos, incluida la omisión de un plato en J02 y los
+errores de exactitud en J05 y J08.
+
+Se conserva la rúbrica original porque la diferencia fue de un punto y
+el acuerdo ±1 fue total. Para futuras muestras se propone incluir más
+casos que pregunten por la entidad o el estado, donde dar solo el importe
+puede ser insuficiente. Los resultados corresponden a estas diez respuestas.
+El [JSON de concordancia](concordancia.json) conserva los valores completos.
 
 ```sh
 python -m evaluacion.evals.juez.concordancia evaluacion/evals/juez/juez.csv evaluacion/evals/juez/humano-1.csv evaluacion/evals/juez/humano-2.csv

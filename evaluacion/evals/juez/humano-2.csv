@@ -1,11 +1,11 @@
 id,puntaje,justificacion
-J01,,
-J02,,
-J03,,
-J04,,
-J05,,
-J06,,
-J07,,
-J08,,
-J09,,
-J10,,
+J01,5,Lista completa de los dos platos con sus precios correctos.
+J02,3,Falta el chupe de camarones para responder por completo la pregunta.
+J03,2,Error en el precio del chupe frente al catálogo.
+J04,5,Menciona el pedido cancelado y el importe correcto.
+J05,2,Afirma una entrega que no consta en la evidencia.
+J06,4,El monto es correcto aunque la respuesta es muy escueta sin mencionar el pedido.
+J07,5,Respuesta precisa y fiel a la evidencia disponible.
+J08,1,Datos totalmente inventados en cantidad de pedidos e importe.
+J09,5,Aclara la falta de datos para el 1/10 y sugiere consultar el 24/11.
+J10,1,Alucina un menú inexistente para una fecha sin registros.

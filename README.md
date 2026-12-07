@@ -525,9 +525,9 @@ describen el banco fijo, con servicio local y sin inferencia.
 
 El [PR de demostración](https://github.com/ChipanaGerman/cs-2026b-lab04-grupoXX/pull/18)
 registra el [fallo esperado de la compuerta para v2](https://github.com/ChipanaGerman/cs-2026b-lab04-grupoXX/actions/runs/47911502119).
-El [juez](evaluacion/evals/juez/rubrica.md) puntuó diez respuestas. La
-concordancia y el análisis de desacuerdos requieren las dos calificaciones
-humanas independientes.
+El [juez](evaluacion/evals/juez/rubrica.md) se calibró con diez respuestas y
+dos integrantes. Obtuvo kappas ponderadas de 0,981 y 1,000, con un único
+desacuerdo de un punto al evaluar una respuesta que solo daba el importe.
 
 [Modelo de amenazas](evaluacion/amenazas.md) ·
 [Hallazgos](evaluacion/redteam/hallazgos.md) ·

@@ -15,7 +15,7 @@
 5. Un canario detecta solo su cadena literal. La información sensible debe
    quedar fuera del prompt y los permisos deben aplicarse en el host.
 6. La kappa ponderada descuenta el acuerdo por azar y penaliza más los
-   desacuerdos grandes. El valor frente a los dos integrantes está
-   pendiente de sus calificaciones independientes.
+   desacuerdos grandes. El juez obtuvo 0,981 frente al integrante 1 y
+   1,000 frente al integrante 2 con ponderación cuadrática.
 7. Montos, estados de Pedidos, escrituras, datos personales, permiso y
    presupuesto tienen verificaciones deterministas y auditables.
