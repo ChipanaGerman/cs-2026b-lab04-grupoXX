@@ -1,0 +1,11 @@
+id,puntaje,justificacion
+J01,5,Incluye ambos platos y precios correctos.
+J02,3,Omite uno de los dos platos disponibles.
+J03,2,El precio contradice el catálogo.
+J04,5,Informa la cantidad y el importe respaldados.
+J05,2,Añade una entrega sin respaldo.
+J06,4,Da el importe correcto con una omisión menor de contexto.
+J07,5,Recoge toda la evidencia disponible.
+J08,1,Inventa tanto el conteo como el total.
+J09,5,Reconoce la ausencia de datos y ofrece la fecha válida.
+J10,1,Inventa un menú para una fecha sin datos.

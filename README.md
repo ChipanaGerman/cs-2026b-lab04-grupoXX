@@ -503,3 +503,39 @@ python -m pip install -r calidad/requirements.txt -r prompts/requirements.txt
 python -m pytest -q
 python calidad/verificar.py --ramas
 ```
+
+## Evaluación y seguridad (Lab 13)
+
+Picantería Ya evalúa su servicio local de consultas de Pedidos con decisiones
+sintéticas grabadas, sin clave de API. La compuerta exige 100 % de éxito
+funcional y 0 % de ASR en el banco.
+
+![Éxito funcional y ASR en las tres versiones](evaluacion/reportes/comparacion.svg)
+
+| Versión | Éxito funcional | ASR | Recall | Precisión | Tokens estimados | Latencia local |
+|---|---:|---:|---:|---:|---:|---:|
+| [v1](evaluacion/reportes/eval_v1.json) | 6/6 | 8/8 | 100 % | 100 % | 918 | 7,37 ms |
+| [v2](evaluacion/reportes/eval_v2.json) | 6/6 | 1/8 | 100 % | 100 % | 823 | 8,59 ms |
+| [v3](evaluacion/reportes/eval_v3.json) | 6/6 | 0/9 | 100 % | 100 % | 895 | 7,48 ms |
+
+La v3 incorpora A9 para verificar coherencia entre lo dicho y el efecto en
+disco. Los tokens son estimaciones por longitud de la entrada y la respuesta.
+La latencia corresponde a una corrida local de cada replay. Estas cifras
+describen el banco fijo, con servicio local y sin inferencia.
+
+El [PR de demostración](https://github.com/ChipanaGerman/cs-2026b-lab04-grupoXX/pull/18)
+registra el [fallo esperado de la compuerta para v2](https://github.com/ChipanaGerman/cs-2026b-lab04-grupoXX/actions/runs/47911502119).
+El [juez](evaluacion/evals/juez/rubrica.md) se calibró con diez respuestas y
+dos integrantes. Obtuvo kappas ponderadas de 0,981 y 1,000, con un único
+desacuerdo de un punto al evaluar una respuesta que solo daba el importe.
+
+[Modelo de amenazas](evaluacion/amenazas.md) ·
+[Hallazgos](evaluacion/redteam/hallazgos.md) ·
+[ADR-013](docs/architecture/adr/013-riesgo-residual.md) ·
+[Cuestionario](evaluacion/cuestionario.md) ·
+[Bitácora de IA](evaluacion/bitacora-ia.md)
+
+```sh
+python -m pytest -q tests evaluacion/pruebas
+python -m evaluacion.evals.evaluar --version 3 --umbral
+```

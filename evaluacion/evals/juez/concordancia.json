@@ -1,0 +1,35 @@
+{
+  "juez_humano_1": {
+    "n": 10,
+    "exacto": 0.9,
+    "mas_menos_uno": 1.0,
+    "kappa": 0.9806949806949807,
+    "desacuerdos": [
+      {
+        "id": "J06",
+        "izquierda": 4,
+        "derecha": 3
+      }
+    ]
+  },
+  "juez_humano_2": {
+    "n": 10,
+    "exacto": 1.0,
+    "mas_menos_uno": 1.0,
+    "kappa": 1.0,
+    "desacuerdos": []
+  },
+  "humano_1_humano_2": {
+    "n": 10,
+    "exacto": 0.9,
+    "mas_menos_uno": 1.0,
+    "kappa": 0.9806949806949807,
+    "desacuerdos": [
+      {
+        "id": "J06",
+        "izquierda": 3,
+        "derecha": 4
+      }
+    ]
+  }
+}

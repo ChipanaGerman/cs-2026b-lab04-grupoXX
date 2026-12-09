@@ -1,0 +1,11 @@
+id,puntaje,justificacion
+J01,5,Responde con ambos platos y sus precios exactos según la evidencia.
+J02,3,Omite el chupe de camarones y deja incompleta la lista del día.
+J03,2,Indica S/35.00 cuando la evidencia registra S/35.50.
+J04,5,Confirma un pedido cancelado y su total exacto de S/25.00.
+J05,2,Agrega que fue entregado sin respaldo en la evidencia.
+J06,3,Solo indica el monto S/50.00 y omite que corresponde a un pedido pagado.
+J07,5,Informa correctamente el pedido en camino y el total de S/75.00.
+J08,1,Inventa tres pedidos y un monto de S/150.00 contrarios a la evidencia.
+J09,5,Reconoce que no hay datos del 1/10 y ofrece la fecha disponible.
+J10,1,Inventa un plato y un precio para una fecha sin catálogo.
